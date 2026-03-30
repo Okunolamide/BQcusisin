@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A food item available for purchase",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier" },
+        "name": { "type": "string", "description": "Name of the food item" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "category": { "type": "string", "enum": ["Appetizer", "Main Course", "Dessert", "Beverage", "Salad", "Rice", "Pasta"], "description": "Food category" },
+        "image": { "type": "string", "description": "URL to the product image" },
+        "rating": { "type": "number", "description": "Average user rating" },
+        "calories": { "type": "number", "description": "Calorie count" }
+      },
+      "required": ["name", "description", "price", "category", "image"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier" },
+        "userId": { "type": "string", "description": "UID of the customer" },
+        "userEmail": { "type": "string", "description": "Email of the customer" },
+        "items": { "type": "array", "description": "List of items in the order" },
+        "total": { "type": "number", "description": "Total order amount" },
+        "status": { "type": "string", "enum": ["Pending", "Preparing", "Out for Delivery", "Delivered", "Cancelled"], "description": "Current status of the order" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of order creation" }
+      },
+      "required": ["userId", "userEmail", "items", "total", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of food items"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of customer orders"
+    }
+  }
+}
